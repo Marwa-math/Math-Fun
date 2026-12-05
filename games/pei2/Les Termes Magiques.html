@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Les Termes Magiques</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 <style>
@@ -200,6 +200,66 @@ main{padding:10px 14px}
 .rep .acts{grid-column:1/-1;margin-top:8px}
 @media (max-width:640px){.rep{grid-template-columns:1fr}.ring{width:130px;height:130px}.ringin{width:98px;height:98px}.ringin b{font-size:2.4rem}.errs{max-height:110px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ================= MOBILE FULL-SCREEN ROBOT ================= */
+html,body{overscroll-behavior:none}
+button{touch-action:manipulation}
+#sa{position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none}
+.hd2{display:none}
+/* big mood face (all screens) */
+.robot>.em{position:absolute;z-index:6;left:0;top:0;width:120px;height:120px;pointer-events:none;filter:drop-shadow(0 6px 5px rgba(0,0,0,.3))}
+.robot>.em.jump{animation:epop .7s cubic-bezier(.3,1.6,.5,1) both,bob 2s ease-in-out .7s infinite}
+.robot>.em.wob{animation:epop .6s cubic-bezier(.3,1.6,.5,1) both,sadw 2.4s ease-in-out .6s infinite}
+@keyframes epop{from{transform:scale(0) rotate(-35deg)}}
+@keyframes sadw{50%{transform:translateY(6px) rotate(-6deg)}}
+body.mg,body.mg main{overflow:hidden}
+body.mg main{max-width:none;margin:0;padding:0;perspective:none}
+body.mg .keys{grid-template-columns:repeat(4,1fr);grid-template-areas:"k7 k8 k9 kx" "k4 k5 k6 kp" "k1 k2 k3 km" "k0 va vb ." "ok ok ok ok";max-width:none}
+body.mg .keys>*{width:var(--kz,48px);height:var(--kz,48px);justify-self:center;align-self:center;margin:0;min-width:0;min-height:0}
+body.mg .keys .big{width:auto;height:var(--kz,48px)}
+body.mg .keys .big img{width:auto;height:100%}
+body.mg .sg{border-width:max(3px,calc(var(--kz,48px)*.06))}
+body.mg .sg span{font-size:calc(var(--kz,48px)*.5);text-shadow:-1.5px -1.5px 0 var(--cc),1.5px -1.5px 0 var(--cc),-1.5px 1.5px 0 var(--cc),1.5px 1.5px 0 var(--cc),0 3px 0 var(--cc)}
+body.mg .sg.ne span{font-size:2.2rem}
+body.mg .screen .tm{font-size:var(--fs,48px)}
+/* ---- portrait phones: design stage 400 wide, height follows the screen ---- */
+body.mp .view{display:flex;flex-direction:column;padding-top:var(--sa,0px)}
+body.mp .top{flex:none;margin:8px 14px 2px}
+body.mp .robot{flex:1 1 0;min-height:0;display:flex;flex-direction:column;max-width:none;margin:0;padding:84px 36px 96px}
+body.mp .robot .head{width:150px;left:calc(50% - 75px);top:0}
+body.mp .arm{width:60px;top:225px}
+body.mp .arm.l{left:2px}body.mp .arm.r{right:2px}
+body.mp .robot .legs{width:150px;left:calc(50% - 75px)}
+body.mp .robot>.em{left:4px;top:-2px;width:114px;height:114px}
+body.mp .calc{flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding:12px 12px 14px;border-width:6px;border-radius:60px/66px}
+body.mp .calctop{flex:none;justify-content:flex-end;margin-bottom:4px}
+body.mp .screen{flex:none;min-height:0;padding:8px 6px}
+body.mp .keys{flex:1 1 0;min-height:0;margin:10px 0 0;padding:8px;gap:6px;grid-template-rows:repeat(5,minmax(0,1fr))}
+body.cmp .robot{padding-top:66px;padding-bottom:78px}
+body.cmp .robot .head{width:124px;left:calc(50% - 62px)}
+body.cmp .robot .legs{width:124px;left:calc(50% - 62px)}
+body.cmp .arm{top:180px;width:54px}
+body.cmp .robot>.em{width:92px;height:92px}
+body.cmp .screen .disp{min-height:44px;font-size:1.5rem;padding:6px}
+body.cmp .screen .expr{padding-bottom:8px}
+body.cmp .top .mini{width:42px;height:42px;font-size:1.2rem}
+/* ---- landscape phones: FULL robot (head, hands, legs) - screen left, keys right ---- */
+body.ml .view{display:flex;flex-direction:column}
+body.ml .top{position:absolute;left:18px;top:6px;width:330px;z-index:8;margin:0}
+body.ml .top .mini{width:40px;height:40px;font-size:1.2rem}
+body.ml .robot{flex:1 1 0;min-height:0;max-width:none;margin:0;padding:64px 54px 62px;display:flex}
+body.ml .robot .head{width:124px;left:calc(50% - 62px);top:0}
+body.ml .robot .legs{width:104px;left:calc(50% - 52px)}
+body.ml .robot::after{display:none}
+body.ml .arm{width:50px;top:110px}
+body.ml .arm.l{left:4px}body.ml .arm.r{right:4px}
+body.ml .calc{flex:1;min-height:0;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;column-gap:16px;padding:8px 16px 10px;border-width:6px;border-radius:50px/54px}
+body.ml .calctop{grid-column:1;grid-row:1;justify-content:flex-end;margin:0 0 2px}
+body.ml .screen{grid-column:1;grid-row:2;min-height:0;padding:6px;align-self:stretch}
+body.ml .screen .disp{min-height:44px;font-size:1.5rem;padding:6px}
+body.ml .keys{grid-column:2;grid-row:1/3;align-self:stretch;width:max-content;margin:0;padding:6px;gap:5px;grid-template-columns:repeat(4,var(--kz,40px));grid-template-rows:repeat(5,var(--kz,40px))}
+body.ml .robot>.em{left:calc(50% + 66px);top:-6px;width:92px;height:92px}
+body.ml #snd{left:auto;right:10px;bottom:auto;top:calc(6px + env(safe-area-inset-top,0px))}
 </style>
 </head>
 <body>
@@ -211,6 +271,7 @@ main{padding:10px 14px}
 <linearGradient id="gP" x1="0" x2="1"><stop offset="0" stop-color="#8a1f5c"/><stop offset=".3" stop-color="#ffb3dc"/><stop offset=".6" stop-color="#ff4fa3"/><stop offset="1" stop-color="#8a1f5c"/></linearGradient>
 <radialGradient id="gD" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#d4ffd0"/><stop offset=".35" stop-color="#3ddc5a"/><stop offset="1" stop-color="#0a6a28"/></radialGradient>
 </defs></svg>
+<div id="sa"></div>
 <main id="app"></main>
 <script>
 const $=s=>document.querySelector(s), app=$('#app');
@@ -260,7 +321,6 @@ return `<svg viewBox="0 0 84 130">${s}<g transform="translate(${P2[0]} ${P2[1]-4
 const ARM=arm();
 const LEGS=`<svg class="legs" viewBox="0 0 160 120">${coils(40,4,8,14,9)}${coils(120,4,8,14,9)}<path d="M6 116A34 42 0 0 1 74 116Z" fill="url(#gD)" stroke="#0a6a28" stroke-width="1.5"/><path d="M86 116A34 42 0 0 1 154 116Z" fill="url(#gD)" stroke="#0a6a28" stroke-width="1.5"/><ellipse cx="28" cy="92" rx="9" ry="14" fill="#fff" opacity=".45"/><ellipse cx="108" cy="92" rx="9" ry="14" fill="#fff" opacity=".45"/></svg>`;
 function fit(){const ex=$('.expr');if(!ex)return;let fs=64;ex.style.setProperty('--fs',fs+'px');while(ex.scrollWidth>ex.clientWidth+1&&fs>14){fs-=2;ex.style.setProperty('--fs',fs+'px')}}
-addEventListener('resize',fit);
 const img=(k,c='')=>`<img class="${c}" src="${IMGS[k]}" alt="" draggable="false">`;
 const PEI2_URL='../../pei2.html';
 let muted=false,AC;
@@ -280,12 +340,28 @@ const sfx=(()=>{
     win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.12,.28,'triangle',.2)),
     lose:()=>[392,330,262].forEach((f,i)=>tone(f,i*.22,.4,'sine',.2))
   }})();
-function fitView(){const v=$('.view');if(!v)return;v.style.transform='';v.style.marginBottom='';
+function layoutKeys(){const k=$('.keys');if(!k)return;
+  const cs=getComputedStyle(k),gx=parseFloat(cs.columnGap)||6,gy=parseFloat(cs.rowGap)||6,px=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),py=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+  const rowH=(k.clientHeight-py-4*gy)/5,colW=(k.clientWidth-px-3*gx)/4;
+  const kz=document.body.classList.contains('ml')?rowH:Math.min(colW,rowH);
+  k.style.setProperty('--kz',Math.max(30,Math.floor(kz))+'px')}
+function fitView(){const v=$('.view');if(!v)return;
+  const W=innerWidth,H=innerHeight,game=v.classList.contains('game'),por=W<H,ml=!por&&H<=520,mg=game&&(por||ml),b=document.body.classList;
+  b.toggle('mg',mg);b.toggle('mp',mg&&por);b.toggle('ml',mg&&ml);
+  v.style.cssText='';
+  if(mg){
+    let dw,dh;if(por){dw=400;dh=Math.max(640,Math.min(900,dw*H/W))}else{dh=420;dw=Math.max(720,dh*W/H)}
+    const sc=Math.min(W/dw,H/dh),sa=$('#sa').offsetHeight||0;
+    b.toggle('cmp',por&&dh<760);
+    v.style.cssText=`position:fixed;left:0;top:0;width:${dw}px;height:${dh}px;transform-origin:0 0;transform:translate(${(W-dw*sc)/2}px,${(H-dh*sc)/2}px) scale(${sc});--sa:${por?sa/sc:0}px`;
+    layoutKeys();return}
+  b.remove('cmp');
   const h=v.offsetHeight,a=innerHeight-24,s=Math.min(1,a/h);
   if(s<1){v.style.transform=`scale(${s})`;v.style.marginBottom=-(h*(1-s))+'px'}}
-addEventListener('resize',fitView);
-function view(html){app.innerHTML=`<div class="view">${html}</div>`;fitView();requestAnimationFrame(fitView);
-  if(document.fonts)document.fonts.ready.then(()=>{fit();fitView()})}
+const relayout=()=>{fitView();fit()};
+addEventListener('resize',relayout);addEventListener('orientationchange',()=>setTimeout(relayout,200));
+function view(html,cls=''){app.innerHTML=`<div class="view ${cls}">${html}</div>`;fitView();requestAnimationFrame(relayout);
+  if(document.fonts)document.fonts.ready.then(relayout)}
 function menu(){
   view(`<div class="top"><button class="kp v2 s" id="pei">🏠 PEI2</button></div><h1>Les Termes Magiques</h1><div class="card"><div style="text-align:center">${HEAD.replace('class="head"','class="mh"')}</div>
   <h2 class="lh">Niveau</h2>
@@ -308,13 +384,13 @@ function show(){
     const op=(k>0||t.c<0)?`<span class="op" style="animation-delay:${k*.08}s">${t.c<0?'−':'+'}</span>`:'';
     return op+`<span class="tm ${col}" style="animation-delay:${k*.08}s">${body}</span>`}).join('');
   view(`<div class="top"><button class="mini" id="quit" aria-label="Menu">🏠</button><div class="bar"><i style="width:${G.i/n*100}%"></i></div><span class="pill">${G.i+1}/${n}</span></div>
-  <div class="robot">${HEAD}<div class="arm l">${ARM}</div><div class="arm r">${ARM}</div><div class="calc"><div class="calctop"><img id="em" class="em hid" src="${IMGS.happy}" alt=""><div class="leds"><i style="--l:#7dffd0;--ld:#12c27d"></i><i style="--l:#ffe27a;--ld:#e0aa20;animation-delay:-.7s"></i><i style="--l:#7fc4ff;--ld:#2f7fe0;animation-delay:-1.4s"></i></div></div>
-  <div class="screen"><div class="expr">${chips}</div><div class="disp" id="disp">&nbsp;</div><div class="fb" id="fb"></div></div>
+  <div class="robot">${HEAD}<div class="arm l">${ARM}</div><div class="arm r">${ARM}</div><img id="em" class="em hid" src="${IMGS.happy}" alt=""><div class="calc"><div class="calctop"><div class="leds"><i style="--l:#7dffd0;--ld:#12c27d"></i><i style="--l:#ffe27a;--ld:#e0aa20;animation-delay:-.7s"></i><i style="--l:#7fc4ff;--ld:#2f7fe0;animation-delay:-1.4s"></i></div></div>
+  <div class="screen"><div class="expr">${chips}</div><div class="disp" id="disp">&nbsp;</div><div class="fb" id="fb"></div></div><div class="hd2">${HEAD.replace('class="head"','class="head h2"')}</div>
   <div class="keys">${kd(7)}${kd(8)}${kd(9)}<button class="ib" style="grid-area:kx" data-k="⌫" aria-label="Effacer">${img('x')}</button>
   ${kd(4)}${kd(5)}${kd(6)}${sg('+','b','kp')}${kd(1)}${kd(2)}${kd(3)}${sg('−','v','km')}
   ${kd(0)}${sg(q.vars[0],'p','va')}${sg(q.vars[1],'g','vb')}
-  <button class="ib big" style="grid-area:ok" id="ok" aria-label="OK">${img('ok')}</button></div></div>${LEGS}</div>`);
-  G.typed='';G.done=false;fit();
+  <button class="ib big" style="grid-area:ok" id="ok" aria-label="OK">${img('ok')}</button></div></div>${LEGS}</div>`,'game');
+  G.typed='';G.done=false;fitView();fit();
   app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>key(b.dataset.k));
   $('#ok').onclick=submit;$('#quit').onclick=()=>{sfx.key(1);menu()};
 }
