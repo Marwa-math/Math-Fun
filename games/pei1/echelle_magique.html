@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>L’Échelle Magique</title>
+<meta name="claude:search" content="Jeu éducatif en français pour apprendre la décomposition en facteurs premiers avec la méthode de l’échelle (division en escalier). Étape par étape, avec une grenouille mascotte, des étoiles, des sons et des confettis. Trois niveaux, très coloré.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:'Fredoka','Comic Sans MS',sans-serif;color:#5b3cc4;-webkit-user-select:none;user-select:none}
+body{background:linear-gradient(180deg,#8fd8ff 0%,#c9ecff 45%,#ffe3f1 100%) fixed;overflow-x:hidden}
+.fl{position:fixed;font-size:42px;opacity:.8;animation:fl 9s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes fl{50%{transform:translateY(-26px) rotate(8deg)}}
+#back{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:8px;z-index:50;text-decoration:none;color:#fff;font-weight:700;font-size:20px;padding:8px 18px;border-radius:30px;background:#ff4f81;box-shadow:0 5px 0 #c92e5e;text-shadow:0 2px 0 #c92e5e}
+#back:active{transform:translateY(4px);box-shadow:0 1px 0 #c92e5e}
+#app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:62px 12px 10px;text-align:center}
+.t3d{font-weight:700;color:#ffd23f;text-shadow:0 1px 0 #ffb300,0 2px 0 #ff9500,0 3px 0 #f57c00,0 4px 0 #e65f00,0 9px 10px rgba(255,120,0,.45)}
+h1{font-size:clamp(34px,9vw,64px);margin:6px 0;line-height:1.05}
+.sub{font-size:clamp(18px,4.5vw,26px);font-weight:700;color:#7a4cff;text-shadow:0 2px 0 #fff}
+.scr{display:none}.scr.on{display:block;animation:pop .4s}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.btn{border:0;cursor:pointer;font-family:inherit;font-weight:700;color:#fff;font-size:clamp(22px,6vw,32px);padding:12px 30px;margin:8px;border-radius:40px;background:var(--c);box-shadow:0 7px 0 var(--d);text-shadow:0 2px 0 var(--d);transition:transform .1s}
+.btn:hover{transform:translateY(-3px) scale(1.04)}.btn:active{transform:translateY(6px);box-shadow:0 1px 0 var(--d)}
+.hero{font-size:clamp(70px,20vw,120px);animation:hop 1.6s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-22px) rotate(-6deg)}}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pill{background:#fff;border-radius:30px;padding:4px 16px;font-weight:700;font-size:18px;box-shadow:0 4px 0 #cfc3ff}
+#mission{font-size:clamp(20px,5vw,30px);font-weight:700;margin:10px 0 6px;min-height:40px}
+#mission b{color:#ff4f81}
+.ladder{display:inline-block;min-width:min(88vw,330px);background:#fffbea;border:6px solid #ffb703;border-radius:26px;padding:10px 14px;box-shadow:0 8px 0 #f39c00}
+.row{display:grid;grid-template-columns:1fr 1fr;border-bottom:4px dashed #ffe0a3}
+.row:last-child{border-bottom:0}
+.n,.p{font-size:clamp(34px,9vw,54px);font-weight:700;min-height:1.25em;line-height:1.25}
+.n{text-align:right;padding-right:18px;color:#ff7a18;text-shadow:0 1px 0 #d9600a,0 2px 0 #d9600a,0 3px 0 #d9600a,0 6px 6px rgba(255,122,24,.4)}
+.n.in{color:#7a4cff;text-shadow:0 1px 0 #5b3cc4,0 2px 0 #5b3cc4,0 3px 0 #5b3cc4}
+.p{text-align:left;padding-left:18px}
+.q{color:#b9a7ff}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.fc,.p b{color:var(--c);text-shadow:0 1px 0 var(--d),0 2px 0 var(--d),0 3px 0 var(--d),0 7px 7px var(--c)}
+#msg{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 8px;min-height:74px;max-width:560px;background:#fff;border-radius:24px;padding:8px 16px;font-size:clamp(17px,4.2vw,22px);font-weight:700;box-shadow:0 5px 0 #cfc3ff}
+#mas{font-size:46px}
+#msg.bad{background:#ffe3e3;color:#c92e5e}#msg.good{background:#e2ffe9;color:#1f9a52}
+#panel{margin-top:6px}
+.pk{width:clamp(56px,15vw,78px);height:clamp(56px,15vw,78px);border-radius:50%;border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:clamp(26px,7vw,36px);color:#fff;margin:6px;background:var(--c);box-shadow:0 7px 0 var(--d);text-shadow:0 2px 0 var(--d)}
+.pk:hover{transform:translateY(-3px)}.pk:active{transform:translateY(6px);box-shadow:0 1px 0 var(--d)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:0 auto}
+.kp .pk{margin:0;width:100%;height:60px;border-radius:20px;font-size:28px}
+.res{background:#fff;border-radius:26px;padding:14px;font-size:clamp(28px,8vw,48px);font-weight:700;box-shadow:0 6px 0 #cfc3ff;margin:6px auto;max-width:600px}
+.res .fc{font-size:1.15em}
+.res .big{color:#7a4cff;text-shadow:0 2px 0 #cfc3ff}
+.cf{position:fixed;top:-40px;font-size:30px;z-index:60;pointer-events:none;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+#sig{margin:14px 0 6px;font-size:20px;font-weight:700;letter-spacing:2px}
+#sig span{display:inline-block;text-shadow:0 2px 0 #fff;animation:hop 2s ease-in-out infinite}
+.lv{font-size:clamp(26px,7vw,36px)}
+
+.ladder{position:relative}
+#tree{display:none;background:#fffbea;border:6px solid #ffb703;border-radius:26px;padding:12px 6px;box-shadow:0 8px 0 #f39c00;overflow-x:auto;width:fit-content;max-width:100%;margin:0 auto}
+.tw{display:inline-block;min-width:min-content}
+.tn{display:flex;flex-direction:column;align-items:center;position:relative;padding:0 4px}
+.kids{display:flex;justify-content:center;padding-top:22px;position:relative}
+.kids::before{content:'';position:absolute;top:0;left:50%;height:22px;margin-left:-2px;border-left:6px solid #b8793a}
+.kids>.tn{padding-top:22px}
+.kids>.tn::before,.kids>.tn::after{content:'';position:absolute;top:0;width:50%;height:22px;border-top:6px solid #b8793a}
+.kids>.tn::before{right:50%}
+.kids>.tn::after{left:50%;border-left:6px solid #b8793a}
+.kids>.tn:first-child::before,.kids>.tn:last-child::after{border:0}
+.kids>.tn:last-child::before{border-right:6px solid #b8793a}
+
+#tabs{display:none;position:relative;z-index:2;margin-bottom:-2px}
+.tab{border:0;font-family:inherit;font-weight:700;font-size:clamp(17px,4.6vw,24px);padding:8px 20px 6px;margin:0 4px;border-radius:22px 22px 0 0;cursor:pointer;color:#7a4cff;background:#e9e0ff;box-shadow:inset 0 -4px 0 #cfc3ff}
+.tab.act{background:#fff;color:#ff4f81;box-shadow:inset 0 5px 0 #ffd23f,0 -4px 8px rgba(122,76,255,.18);text-shadow:0 2px 0 #ffd6e4}
+.ladder{margin-top:28px;border-color:#ff8fb8;background:linear-gradient(#fff9e6,#ffeef6);box-shadow:0 8px 0 #f06292,0 14px 18px rgba(240,98,146,.25)}
+.ladder::after{content:'🎈';position:absolute;top:-38px;right:16px;font-size:34px;animation:hop 2s ease-in-out infinite}
+.row{position:relative;border-bottom:0;padding:2px 0 14px}
+.n{margin-right:12px}.p{margin-left:12px}
+.f{background:linear-gradient(#fffef6,#ffe9a8);border-radius:18px;box-shadow:0 6px 0 #ffb703,0 12px 16px rgba(255,138,0,.35);animation:bob 1.3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(-7px);box-shadow:0 10px 0 #ffb703,0 18px 20px rgba(255,138,0,.28)}}
+#tree{background:linear-gradient(#e8f9ff,#eaffe6 65%,#c8f2b6);border-color:#7ed957;box-shadow:0 8px 0 #4fb62f,0 14px 18px rgba(79,182,47,.25);padding:20px 8px 14px}
+.nd{display:inline-block;position:relative;z-index:1;min-width:1.8em;height:1.8em;line-height:1.8em;padding:0 .2em;border-radius:50%;font-size:clamp(22px,6.5vw,36px);font-weight:700;background:radial-gradient(circle at 32% 28%,#ffb3a7,#ff5c5c 60%,#e04545);color:#fff;text-shadow:0 2px 0 #b52a2a;box-shadow:0 5px 0 #b52a2a,0 9px 10px rgba(217,58,58,.3)}
+.nd::before{content:'';position:absolute;top:-9px;left:50%;width:15px;height:10px;background:#3ecf6d;border-radius:0 100% 0 100%;transform:translateX(1px) rotate(-12deg);box-shadow:0 2px 0 #26a04f}
+.nd.em{background:#fff;border:4px dashed #ffb3a7;box-shadow:none;color:transparent}
+.nd.em::before{display:none}
+.nd.pr{border-radius:55% 0 55% 0;background:linear-gradient(135deg,var(--c),var(--d));text-shadow:0 2px 0 var(--d);box-shadow:0 5px 0 var(--d),0 9px 10px rgba(0,0,0,.12)}
+.nd.pr::before{width:6px;height:11px;margin-left:-3px;top:-9px;background:#a9722f;border-radius:3px;transform:none;box-shadow:none}
+.nd.f{background:linear-gradient(#fff,#ffe9a8);color:#7a4cff;text-shadow:0 2px 0 #cfc3ff;box-shadow:0 6px 0 #ffb703,0 12px 16px rgba(255,138,0,.35)}
+.nd.f::before{display:none}
+
+#tree{position:relative}
+.nd.bitten::after{content:'';position:absolute;right:-5px;top:14%;width:22px;height:22px;border-radius:50%;background:#eefcf2;box-shadow:inset 3px 3px 0 #b52a2a}
+
+html,body{height:100%;overflow:hidden}
+#app{height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;padding:6px 10px 2px}
+#top{display:flex;align-items:flex-end;gap:8px;flex:none;min-height:38px}
+#back{position:static;top:auto;left:auto;align-self:center;font-size:clamp(14px,3.8vw,20px);padding:5px 14px}
+#tabs{flex:1;justify-content:center;margin-bottom:0}
+.tab{font-size:clamp(14px,3.8vw,22px);padding:6px clamp(8px,2.5vw,18px) 4px;margin:0 2px}
+.scr.on{display:flex;flex-direction:column;align-items:center;flex:1;min-height:0}
+#home.on,#end.on{justify-content:center}
+h1{font-size:clamp(26px,min(9vw,7vh),60px);margin:2px 0}
+.hero{font-size:clamp(50px,13vh,110px)}
+.sub{font-size:clamp(14px,min(4.5vw,3vh),24px)}
+#home p{margin:8px 0 0!important;font-size:clamp(16px,3vh,22px)!important}
+.lv{font-size:clamp(20px,4.5vh,34px)}
+.btn{margin:5px;padding:clamp(6px,1.4vh,12px) clamp(18px,5vw,30px)}
+#panel .btn{font-size:clamp(14px,2.6vh,20px)!important;padding:4px 14px!important;margin:3px}
+.res{font-size:clamp(22px,min(7vw,5vh),44px);padding:8px}
+#bar{flex:none;margin-top:4px}
+.pill{font-size:clamp(13px,2.4vh,18px);padding:2px 12px}
+#mission{flex:none;font-size:clamp(16px,min(4.6vw,3.4vh),28px);margin:4px 0;min-height:0}
+#stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+#msg{flex:none;margin:4px auto;min-height:0;padding:4px 12px;font-size:clamp(14px,min(4vw,2.6vh),20px);width:100%;max-width:560px}
+#mas{font-size:clamp(28px,5vh,42px)}
+#panel{flex:none;width:100%}
+.pk{width:clamp(40px,min(13.5vw,8.5vh),72px);height:clamp(40px,min(13.5vw,8.5vh),72px);font-size:clamp(20px,min(6vw,4vh),32px);margin:3px}
+.kp{gap:6px;max-width:min(340px,100%)}
+.kp .pk{width:100%;height:clamp(34px,6.8vh,56px);font-size:clamp(20px,3.6vh,28px);margin:0}
+.ladder{margin-top:0;padding:8px 12px;min-width:min(80vw,300px)}
+.n,.p{font-size:clamp(22px,min(6.5vw,5.2vh),46px)}
+.nd{font-size:clamp(20px,min(6vw,4.6vh),34px)}
+#tree{max-width:none;overflow:visible;width:fit-content}
+#sig{flex:none;margin:2px 0;font-size:clamp(11px,2.2vh,18px)}
+
+#tree{min-width:min(86vw,340px)}
+#branch{position:absolute;left:8px;right:8px;height:16px;border-radius:10px;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(0,0,0,.08) 22px 24px),linear-gradient(#cf9255,#9a6428);box-shadow:0 3px 0 #6e4519}
+#branch::before,#branch::after{content:'';position:absolute;top:-10px;width:16px;height:11px;background:#3ecf6d;border-radius:0 100% 0 100%;box-shadow:0 2px 0 #26a04f}
+#branch::before{left:12px}
+#branch::after{right:12px;transform:scaleX(-1)}
+#worm{position:absolute;display:none;z-index:3;pointer-events:none;width:7.8em;height:3.4em;font-size:6px}
+#worm i,#worm u{position:absolute;bottom:.1em;width:2.4em;height:2.4em;border-radius:50%;background:radial-gradient(circle at 30% 70%,rgba(255,255,255,.55) 0 .14em,transparent .18em),radial-gradient(circle at 70% 65%,rgba(255,255,255,.5) 0 .14em,transparent .18em),radial-gradient(circle at 35% 28%,#f2ffc4,#a6e55a 55%,#66b326);box-shadow:0 .25em 0 #3f7d12,0 0 0 .22em rgba(205,255,140,.65),0 0 .8em .3em rgba(205,255,140,.75);animation:crawl .6s ease-in-out infinite}
+#worm i:nth-child(1){left:0}
+#worm i:nth-child(2){left:1.3em;animation-delay:.1s}
+#worm i:nth-child(3){left:2.6em;animation-delay:.2s}
+#worm i:nth-child(4){left:3.9em;animation-delay:.3s}
+#worm u{left:5em;width:2.8em;height:2.8em;animation-delay:.4s;text-decoration:none;background:radial-gradient(circle at 72% 40%,#222 0 .2em,#fff .24em .45em,transparent .5em),radial-gradient(circle at 36% 40%,#222 0 .2em,#fff .24em .45em,transparent .5em),radial-gradient(circle at 35% 28%,#f2ffc4,#a6e55a 55%,#66b326)}
+#worm u::after{content:'';position:absolute;left:.85em;bottom:.5em;width:1.1em;height:.5em;border-bottom:.22em solid #3f7d12;border-radius:0 0 1.1em 1.1em}
+#worm u::before{content:'';position:absolute;top:-.7em;left:.7em;width:.22em;height:.9em;background:#3f7d12;border-radius:.2em;box-shadow:1.1em 0 0 #3f7d12;transform:rotate(-10deg)}
+@keyframes crawl{50%{transform:translateY(-.4em)}}
+@media (orientation:landscape) and (min-width:560px){
+ #app{max-width:1000px}
+ #game.on{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"bar bar" "mis mis" "stg msg" "stg pan";column-gap:12px}
+ #bar{grid-area:bar}#mission{grid-area:mis}#stage{grid-area:stg}#msg{grid-area:msg;align-self:end}#panel{grid-area:pan;align-self:start}
+}
+
+.ladder::before{content:'';position:absolute;top:10px;bottom:8px;left:50%;width:14px;margin-left:-7px;border-radius:8px;background:linear-gradient(90deg,#f6d29a,#e0a763 40%,#c98a4b);box-shadow:3px 0 0 #8a5a22,5px 6px 10px rgba(138,90,34,.3)}
+.ladder::after{display:none}
+body.g .fl{display:none}
+#game.on{gap:8px}
+#bar,#mission,#msg{margin:0}
+#mission{width:100%;max-width:560px;background:#fff;border-radius:18px;padding:6px 12px;box-shadow:0 4px 0 #cfc3ff;justify-self:center}
+#msg{margin:0 auto}
+#panel{max-width:560px;background:rgba(255,255,255,.6);border-radius:22px;padding:6px 8px;box-shadow:0 4px 0 rgba(207,195,255,.8)}
+
+.ladder{min-width:min(60vw,210px)}
+#sig span{animation:sg 2s ease-in-out infinite}
+@keyframes sg{50%{transform:translateY(-3px)}}
+@media (orientation:landscape) and (min-width:560px){
+ #game.on{grid-template-rows:auto auto 1fr auto auto 1fr;grid-template-areas:"bar bar" "mis mis" "stg ." "stg msg" "stg pan" "stg ."}
+ #msg{align-self:center}
+ .kp{max-width:400px}
+}
+
+.tab{border-radius:22px;padding:7px clamp(10px,3vw,20px);margin:0 4px;background:#d9d2f0;color:#8a7fb5;box-shadow:0 3px 0 #b8aedc;opacity:.85;text-shadow:none;transform:none;transition:transform .15s}
+.tab.act{background:linear-gradient(#ff7aa2,#ff4f81);color:#fff;box-shadow:0 5px 0 #c92e5e,0 8px 14px rgba(201,46,94,.3);text-shadow:0 2px 0 #c92e5e;opacity:1;transform:translateY(-2px) scale(1.06)}
+.tab.act::before{content:'✔ '}
+.n,.p{font-size:clamp(34px,min(11vw,8.5vh),80px)}
+.nd{font-size:clamp(26px,min(8vw,6vh),48px)}
+#tree{min-width:min(70vw,300px)}
+.kp .pk{border-radius:20px;box-shadow:0 5px 0 var(--d),inset 0 4px 0 rgba(255,255,255,.35);text-shadow:0 2px 0 var(--d)}
+.kp .pk:active{transform:translateY(4px);box-shadow:0 1px 0 var(--d),inset 0 4px 0 rgba(255,255,255,.35)}
+.nd.gone{filter:grayscale(.7);opacity:.55;transform:scale(.9)}
+
+#top{margin-bottom:8px}
+.tab.act{transform:translateY(-1px) scale(1.04)}
+</style></head><body>
+<span class="fl" style="top:14%;left:6%">☁️</span><span class="fl" style="top:26%;right:5%;animation-delay:-3s">⭐</span><span class="fl" style="top:62%;left:3%;animation-delay:-5s">🌈</span><span class="fl" style="top:78%;right:6%;animation-delay:-2s">🦋</span>
+<div id="app">
+ <div id="top"><a id="back" href="../../pei1.html">PEI1</a><div id="tabs"><button class="tab" id="t1" onclick="sw(1)">🪜 L’échelle</button><button class="tab" id="t2" onclick="sw(2)">🌳 L’arbre</button></div></div>
+ <div id="home" class="scr on">
+  <div class="hero">🐸🪜</div>
+  <h1 class="t3d">L’Échelle Magique</h1>
+  <div class="sub">Grimpe l’échelle et décompose les nombres en facteurs premiers !</div>
+  <p style="margin:18px 0 0;font-size:22px;font-weight:700">Choisis ta méthode :</p>
+  <div><button class="btn lv" style="--c:#2ecc71;--d:#1f9a52" onclick="go(1)">🪜 L’échelle</button></div>
+  <div><button class="btn lv" style="--c:#ff9f1c;--d:#cc7a00" onclick="go(2)">🌳 L’arbre</button></div>
+ </div>
+ <div id="game" class="scr">
+  <div class="bar" id="bar"></div>
+  <div id="mission"></div>
+  <div id="stage"><div class="ladder" id="lad"></div><div id="tree"><div id="branch"></div><div id="tbox"></div><div id="worm"><i></i><i></i><i></i><i></i><u></u></div></div></div>
+  <div id="msg"><span id="mas">🐸</span><span id="txt"></span></div>
+  <div id="panel"></div>
+ </div>
+ <div id="end" class="scr">
+  <div class="hero">🏆</div>
+  <h1 class="t3d">Bravo champion !</h1>
+  <div class="res"><span class="big" id="fin"></span></div>
+  <div id="endmsg" class="sub"></div>
+  <div id="endbtns"></div>
+ </div>
+ <div id="sig"></div>
+</div>
+<script>
+const P=[2,3,5,7,11,13],COL={2:['#ff4f81','#c92e5e'],3:['#ff9f1c','#cc7a00'],5:['#2ecc71','#1f9a52'],7:['#3d8bff','#2a62c4'],11:['#a45cff','#7a34cc'],13:['#00b8a9','#0a877d']};
+const $=id=>document.getElementById(id);
+let L=1,idx=0,score=0,N,cur,rows,phase,exp,inp='',wrong=0,pc,used=[];
+let ac;function snd(f,d=.12,t='sine',w=0){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;o.connect(g);g.connect(ac.destination);const s=ac.currentTime+w;g.gain.setValueAtTime(.15,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
+const sOk=()=>{snd(660);snd(880,.15,'sine',.1)},sBad=()=>snd(180,.3,'sawtooth'),sWin=()=>[523,659,784,1047,1319].forEach((f,i)=>snd(f,.22,'triangle',i*.11)),sTap=()=>snd(440,.06);
+function boom(n=34){const e=['⭐','🎉','✨','💖','🌈','🍭','🦋'];for(let i=0;i<n;i++){const s=document.createElement('span');s.className='cf';s.textContent=e[i%e.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3600)}}
+function fac(n){const f=[];for(let p=2;p*p<=n;p++)while(n%p==0){f.push(p);n/=p}if(n>1)f.push(n);return f}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==id));$('tabs').style.display=id=='home'?'none':'flex';document.body.classList.toggle('g',id!='home');$('t1').classList.toggle('act',M==1);$('t2').classList.toggle('act',M==2)}
+function sw(q){if(q!=M||$('end').classList.contains('on'))go(q)}
+function say(t,c='',m='🐸'){$('txt').innerHTML=t;$('msg').className=c;$('mas').textContent=m}
+function chip(p){return `<b class="fc" style="--c:${COL[p][0]};--d:${COL[p][1]}">${p}</b>`}
+let M=1,ns=[],ps=[],m=0,tr,foc=null,par={},a1;
+const LV=[[12,18,20,24,28,30,36,40],[48,50,60,72,75,80,90,100],[120,150,160,180,200,210,225,240,250]];
+function gen(){const a=LV[L-1].filter(n=>!used.includes(n));return a[Math.floor(Math.random()*a.length)]}
+const sl=()=>({n:null,k:null,s:0});
+function go(q){M=q;idx=0;score=0;used=[];show('game');next()}
+function next(){if(idx==9)return fin();idx++;L=Math.ceil(idx/3);N=cur=gen();used.push(N);wrong=0;inp='';
+ if(M==1){ns=[N];ps=[];m=fac(N).length;phase='prime'}else{tr={n:N,k:[sl(),sl()],s:2};par=tr;foc=tr.k[0];phase='f1'}
+ render();say((idx%3==1&&idx>1?`🚀 Niveau ${L} ! `:'')+(M==1?'Choisis un nombre <b>premier</b> qui divise '+N+' !':'Coupe '+N+' en deux facteurs ! Vite : le ver 🐛 marche vers la pomme !'))}
+function hint(n){return n%2==0?`${n} est pair : <b>2</b> le divise !`:fac(n).includes(3)&&[...String(n)].reduce((s,c)=>s+ +c,0)%3==0?`La somme des chiffres de ${n} est dans la table de 3 : essaie <b>3</b> !`:n%5==0?`${n} finit par 0 ou 5 : essaie <b>5</b> !`:'Essaie 7, 11 ou 13 !'}
+const KC={1:['#ff7aa2','#d9467a'],2:['#ff9f1c','#cc7a00'],3:['#ffd23f','#c9a000'],4:['#38bdf8','#0e86c4'],5:['#00b8a9','#0a877d'],6:['#3d8bff','#2a62c4'],7:['#a45cff','#7a34cc'],8:['#ff6fd8','#c83fa8'],9:['#ff7043','#c4491f'],0:['#9ccc3c','#6a9a1a'],'⌫':['#ff5252','#c62828'],OK:['#2ecc71','#1f9a52']};
+const KP=()=>'<div class="kp">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k=>`<button class="pk" style="--c:${KC[k][0]};--d:${KC[k][1]}" onclick="key('${k}')">${k=='OK'?'✔':k}</button>`).join('')+'</div>';
+const HB=t=>`<div><button class="btn" style="--c:#ffb703;--d:#cc8f00;font-size:20px;padding:6px 18px" onclick="say(${t},'','💡')">💡 Indice</button></div>`;
+const hintT=()=>phase=='dec'?'Un nombre premier n’a que 2 diviseurs : 1 et lui-même.':`Cherche dans les tables de 2, de 5 ou de 10 un nombre qui divise ${par.n} !`;
+const isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i==0)return false;return true};
+const nodes=t=>t.k?t.k.flatMap(nodes):[t];
+function nu(t){if(t.k){for(const c of t.k){const r=nu(c);if(r)return r}return null}return t.s==0&&t.n!=null?t:null}
+function render(){
+ $('bar').innerHTML=`<span class="pill">Niveau ${L}</span><span class="pill">Nombre ${idx}/9</span><span class="pill">⭐ ${score}</span>`;
+ const fn=foc&&foc.n;
+ $('mission').innerHTML=({prime:`Quel nombre premier divise <b>${cur}</b> ?`,quot:`Combien font <b>${cur} ÷ ${pc}</b> ?`,f1:`Coupe <b>${par.n}</b> en deux facteurs : écris le premier !`,f2:`Combien font <b>${par.n} ÷ ${a1}</b> ?`,dec:`Le nombre <b>${fn}</b> est-il premier ?`,eaten:`La pomme a été mangée !`,done:`Tu as réussi : <b>${N}</b> est décomposé !`})[phase];
+ $('lad').style.display=M==1?'inline-block':'none';$('tree').style.display=M==2?'block':'none';
+ rf();
+ const pn=$('panel');
+ if(phase=='prime')pn.innerHTML=P.map(p=>`<button class="pk" style="--c:${COL[p][0]};--d:${COL[p][1]}" onclick="pick(${p})">${p}</button>`).join('')+HB('hint(cur)');
+ else if(phase=='quot'||phase=='f2')pn.innerHTML=KP();
+ else if(phase=='f1')pn.innerHTML=KP()+HB('hintT()');
+ else if(phase=='dec')pn.innerHTML=`<button class="btn" style="--c:#2ecc71;--d:#1f9a52" onclick="dec(true)">⭐ Premier</button><button class="btn" style="--c:#ff9f1c;--d:#cc7a00" onclick="dec(false)">🧩 Pas premier</button>`+HB('hintT()');
+ else if(phase=='eaten')pn.innerHTML=`<div class="res"><span class="big">${N} =</span> ${fac(N).map(chip).join(' <span class="big">×</span> ')}</div><button class="btn" style="--c:#ff4f81;--d:#c92e5e" onclick="next()">${idx==9?'Voir mon score 🏆':'Nombre suivant ➜'}</button>`
+ else{const f=(M==1?ps:nodes(tr).map(x=>x.n)).slice().sort((a,b)=>a-b),g={};f.forEach(p=>g[p]=(g[p]||0)+1);
+  pn.innerHTML=`<div class="res"><span class="big">${N} =</span> ${f.map(chip).join(' <span class="big">×</span> ')}<br><span class="big">${N} =</span> ${Object.keys(g).map(p=>chip(p)+(g[p]>1?`<sup>${g[p]}</sup>`:'')).join(' <span class="big">×</span> ')}</div><button class="btn" style="--c:#ff4f81;--d:#c92e5e" onclick="next()">${idx==9?'Voir mon score 🏆':'Nombre suivant ➜'}</button>`}
+fit();worm()}
+function rf(){M==1?lad():tre();fit()}
+let wt,sc=1;
+function fit(){const st=$('stage'),e=M==1?$('lad'):$('tree');if(!st||!e||!e.offsetWidth)return;
+ e.style.transform='none';const h=e.offsetHeight;sc=Math.min(2,(st.clientWidth-4)/e.offsetWidth,(st.clientHeight-4)/h);e.style.transform=`scale(${sc})`;if(M==2)place()}
+function loc(e){const tp=$('tree'),a=tp.getBoundingClientRect(),b=e.getBoundingClientRect();return{x:(b.left-a.left)/sc-tp.clientLeft,y:(b.top-a.top)/sc-tp.clientTop,w:b.width/sc,h:b.height/sc}}
+function place(){const r=$('tbox').querySelector('.nd');if(!r)return;const o=loc(r);$('branch').style.top=(o.y+o.h-9)+'px'}
+function worm(){clearTimeout(wt);const w=$('worm');if(M==2&&phase=='eaten')return;w.style.display='none';
+ if(M!=2||!['f1','f2','dec'].includes(phase))return;
+ const e=$('tree').querySelector('.nd.tg');if(!e)return;
+ const T=[30,25,20][L-1]*1000,W=$('tree').clientWidth,o=loc(e),fs=Math.max(o.h,36)/10,ww=7.8*fs,lf=o.x+o.w/2<=W/2+2;
+ const sx=lf?W-ww-8:8,tx=lf?o.x+o.w*.88:o.x+o.w*.12-ww,y=o.y+o.h-9+2-3.3*fs;
+ w.style.fontSize=fs+'px';w.style.transition='none';w.style.transform=lf?'scaleX(-1)':'none';w.style.left=sx+'px';w.style.top=y+'px';w.style.display='block';void w.offsetWidth;
+ w.style.transition=`left ${T}ms linear`;w.style.left=tx+'px';wt=setTimeout(bite,T)}
+function bite(){if(M!=2||!['f1','f2','dec'].includes(phase))return;tr.b=1;phase='eaten';wrong+=3;sBad();render();say('Oh non ! Le ver a mangé la pomme ! C’est fini pour ce nombre…','bad','😱')}
+
+function lad(){let h='';for(let i=0;i<=m;i++){
+ const nf=phase=='quot'&&i==ns.length,pf=phase=='prime'&&i==ps.length;
+ const n=i<ns.length?ns[i]:nf?(inp||'?'):'';
+ const p=i<ps.length?chip(ps[i]):pf?'<span class="q">?</span>':'';
+ h+=`<div class="row"><div class="n${nf?' in f':''}">${n}</div><div class="p${pf?' f':''}">${p}</div></div>`}
+ $('lad').innerHTML=h}
+function tn(t){const f=t===foc,pr=t.s==1;
+ const v=t.n!=null?t.n:(f?(inp||'?'):'');
+ const st=pr?` style="--c:${COL[t.n][0]};--d:${COL[t.n][1]}"`:'';
+ return `<div class="tn"><div class="nd${f?' f':''}${pr?' pr':''}${t.n==null&&!f?' em':''}${t.b&&!pr?' bitten':''}${(['f1','f2','dec'].includes(phase)&&t===tr)?' tg':''}${phase=='eaten'&&t===tr?' gone':''}"${st}>${v}</div>${t.k?`<div class="kids">${t.k.map(tn).join('')}</div>`:''}</div>`}
+function tre(){$('tbox').innerHTML='<div class="tw">'+tn(tr)+'</div>'}
+function pick(p){sTap();if(cur%p==0){ps.push(p);pc=p;exp=cur/p;phase='quot';inp='';render();say(`Oui ! ${p} divise ${cur}. Maintenant, calcule la division !`,'good','🐸')}
+ else{wrong++;sBad();say(`Oups… ${p} ne divise pas ${cur}. Essaie un autre nombre premier !`,'bad','🙈')}}
+function key(k){sTap();if(k=='⌫')inp=inp.slice(0,-1);else if(k=='OK'){if(!inp)return;const v=+inp;inp='';return M==1?kq(v):kt(v)}else if(inp.length<4)inp+=k;rf()}
+function kq(v){if(v===exp){ns.push(exp);cur=exp;sOk();if(cur==1)return done();phase='prime';render();return say(`Bien joué ! Il reste ${cur}. Choisis le prochain nombre premier !`,'good','😄')}
+ wrong++;sBad();rf();say(`Pas tout à fait… ${pc} × ? = ${cur}. Réessaie !`,'bad','🤔')}
+function kt(v){const n=par.n;
+ if(phase=='f1'){if(v>1&&v<n&&n%v==0){foc.n=v;a1=v;foc=par.k[1];phase='f2';sOk();render();return say(`Super ! Il manque l’autre facteur : ${n} ÷ ${v} = ?`,'good','😄')}
+  wrong++;sBad();rf();return say(v<2||v>=n?`1 et ${n} ne comptent pas ! Choisis un autre facteur de ${n}.`:`${v} ne divise pas ${n}. Pense aux tables de multiplication !`,'bad','🤔')}
+ if(v===n/a1){foc.n=v;sOk();foc=nu(tr);if(!foc)return done();phase='dec';render();return say(`Bravo ! Regardons ${foc.n} : est-il premier ?`,'good','😄')}
+ wrong++;sBad();rf();say(`Pas tout à fait… ${a1} × ? = ${n}. Réessaie !`,'bad','🤔')}
+function dec(yes){sTap();const n=foc.n,real=isP(n);
+ if(yes===real){sOk();
+  if(real){foc.s=1;const x=nu(tr);if(!x)return done();foc=x;render();return say(`Oui ! ${n} est premier : cette branche est finie. Voyons ${x.n} !`,'good','😄')}
+  par=foc;par.k=[sl(),sl()];par.s=2;foc=par.k[0];inp='';phase='f1';render();return say(`Oui, ${n} n’est pas premier : coupe-le en deux facteurs !`,'good','🤓')}
+ wrong++;sBad();say(real?`${n} est premier : seuls 1 et ${n} le divisent !`:`${n} n’est pas premier : il se divise par ${fac(n)[0]} !`,'bad','🙈')}
+function done(){phase='done';foc=null;const s=wrong==0?3:wrong<=2?2:1;score+=s;sWin();boom();render();say(`Hourra ! ${M==1?'Le haut de l’échelle est atteint':'Toutes les branches sont finies'} ! +${'⭐'.repeat(s)}`,'good','🥳')}
+function fin(){show('end');sWin();boom(50);$('fin').textContent=`${score} / 27 ⭐`;$('endmsg').textContent=score>=23?'Tu es un champion ! 🌟':score>=16?'Super travail ! Continue ! 💪':'Courage, avec un peu d’entraînement tu y arrives ! 🐸';
+ $('endbtns').innerHTML=`<button class="btn" style="--c:#2ecc71;--d:#1f9a52" onclick="go(${M})">Rejouer 🔁</button><button class="btn" style="--c:#3d8bff;--d:#2a62c4" onclick="show('home')">Changer de méthode 🏠</button>`}
+addEventListener('resize',()=>{fit();worm()});
+$('sig').innerHTML='✨ '+[...'MARWA GAMAL'].map((c,i)=>`<span style="color:${['#ff4f81','#ff9f1c','#2ecc71','#3d8bff','#a45cff'][i%5]};animation-delay:${i*.12}s">${c==' '?'&nbsp;':c}</span>`).join('')+' ✨';
+</script></body></html>

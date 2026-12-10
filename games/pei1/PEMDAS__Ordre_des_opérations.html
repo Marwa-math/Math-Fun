@@ -49,21 +49,30 @@ box-shadow:inset 0 16px 24px rgba(255,255,255,.28),inset 0 -22px 30px rgba(0,0,0
 .face::before{content:"";position:absolute;left:7%;top:3%;width:55%;height:16%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,0));transform:rotate(-4deg);pointer-events:none}
 .face::after{content:"";position:absolute;right:6%;bottom:5%;width:22%;height:10%;border-radius:50%;background:radial-gradient(rgba(255,255,255,.12),transparent 70%);pointer-events:none}
 .bd{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-start}
-.row{display:table;margin:0 auto;white-space:nowrap;font-family:"Fredoka","Baloo 2","Comic Sans MS",sans-serif;font-weight:700;font-size:var(--fs,64px);line-height:1.18;color:#fff;
-text-shadow:0 .02em 0 #e3ecff,0 .04em 0 #c9d9f8,0 .06em 0 #aac0e9,0 .08em 0 #8aa6d6,0 .1em 0 #6f8cc0,0 .15em .09em rgba(0,0,0,.55)}
+.row{display:table;margin:0 auto .16em;white-space:nowrap;font-family:"Fredoka","Baloo 2","Comic Sans MS",sans-serif;font-weight:700;font-size:var(--fs,64px);line-height:1.18;color:#fff;
+text-shadow:0 .02em 0 #e3ecff,0 .04em 0 #c9d9f8,0 .06em 0 #aac0e9,0 .08em 0 #8aa6d6,0 .1em 0 #6f8cc0,0 .15em .09em rgba(0,80,55,.38)}
 .tk{display:inline-block;margin:0 .08em}
-.op{font-size:1.2em;line-height:1;vertical-align:-.04em;color:#ffe066;text-shadow:0 .02em 0 #ffc933,0 .04em 0 #f0a500,0 .06em 0 #d98a00,0 .08em 0 #b36b00,0 .1em 0 #8a5000,0 .15em .09em rgba(0,0,0,.55)}
+.op{font-size:1.2em;line-height:1;vertical-align:-.04em;color:#fff200;text-shadow:0 .02em 0 #f2d600,0 .04em 0 #dcb800,0 .06em 0 #c29a00,0 .08em 0 #a37c00,0 .1em 0 #856100,0 .15em .09em rgba(0,80,55,.38)}
+/* signe ÷ dessiné : barre + 2 points bien séparés */
+.dv{position:relative;width:.62em;height:.74em;vertical-align:-.02em;text-shadow:none}
+.dv i{position:absolute;display:block;background:linear-gradient(#ffff66,#fff200 55%,#ffe100);box-shadow:0 .02em 0 #f2d600,0 .04em 0 #dcb800,0 .06em 0 #c29a00,0 .08em 0 #a37c00,0 .1em 0 #856100,0 .15em .08em rgba(0,80,55,.38)}
+.dv .b{left:0;right:0;top:50%;height:.12em;margin-top:-.06em;border-radius:.06em}
+.dv .d{width:.19em;height:.19em;left:50%;margin-left:-.095em;border-radius:50%;box-shadow:0 .02em 0 #f2d600,0 .04em 0 #dcb800,0 .06em 0 #c29a00,0 .1em .06em rgba(0,80,55,.38)}
+.dv .d.u{top:-.02em}.dv .d.l{bottom:0}
 .act .op{cursor:pointer;border-radius:.3em;padding:0 .08em;background:rgba(255,255,255,.12);box-shadow:0 .05em 0 rgba(255,255,255,.4)}
 .act .op:hover{background:rgba(255,255,255,.3);transform:scale(1.18)}
 sup.tk{font-size:.62em;line-height:1;vertical-align:.8em;margin:0 .05em}
-.par{color:#8fd3ff;text-shadow:0 .02em 0 #6dbdf2,0 .04em 0 #4ea6e0,0 .06em 0 #3a8fd6,0 .08em 0 #2873b3,0 .1em 0 #1c5a90,0 .15em .09em rgba(0,0,0,.55)}
-.frame{display:inline-block;border:.07em solid #ffe066;border-radius:.3em;padding:0 .12em;margin:0 .08em;background:rgba(255,224,102,.2);box-shadow:0 0 .3em #ffe066,0 .06em 0 #b36b00,inset 0 0 .2em rgba(255,224,102,.5);transform:scale(1.07)}
-.box{font:inherit;width:2em;height:1.1em;text-align:center;border:.07em dashed #fffef0;border-radius:.25em;background:rgba(255,255,255,.16);color:#9fffb0;outline:none;vertical-align:middle;margin:0 .08em;padding:0;
-text-shadow:0 .02em 0 #6fe08a,0 .04em 0 #3fbf5c,0 .06em 0 #2a9a45,0 .08em 0 #1d7a34,0 .12em .06em rgba(0,0,0,.5)}
+.par{display:inline-block;margin:0 .03em;vertical-align:-.3em;line-height:0}
+.psv{display:block;height:1.2em;width:.32em;overflow:visible;filter:drop-shadow(0 .05em .05em rgba(0,80,55,.38))}
+.par.r .psv{transform:scaleX(-1)}
+.frame{display:inline-block;border:.07em solid #ffe066;border-radius:.3em;padding:0 .12em;margin:0 .08em;background:rgba(255,224,102,.2);box-shadow:0 0 .3em #ffe066,0 .06em 0 #b36b00,inset 0 0 .2em rgba(255,224,102,.5);transform:none}
+.box{font:inherit;width:2em;height:1.1em;text-align:center;border:.07em dashed #39ff14;border-radius:.25em;background:rgba(255,255,255,.2);color:#39ff14;outline:none;vertical-align:middle;margin:0 .08em;padding:0;box-shadow:0 0 .3em rgba(57,255,20,.75);
+text-shadow:0 .03em 0 #2fe010,0 .06em 0 #26c40d,0 .09em 0 #1ca30a,0 .12em 0 #128308,0 .18em .08em rgba(0,80,55,.38)}
 .box:focus{border-color:#ffe066;border-style:solid;background:rgba(255,255,255,.28)}
-.shake{animation:sh .45s;color:#ff8fc4!important}
+.shake{animation:sh .45s;color:#fff!important;background:rgba(255,40,70,.7)!important;border-color:#ff2846!important}
+.shake.dv i{background:#fff!important}
 @keyframes sh{25%{transform:translateX(-.12em)}75%{transform:translateX(.12em)}}
-.final .num{color:#9fffb0;border:.07em solid #9fffb0;border-radius:50%;padding:0 .35em;box-shadow:0 0 .3em #9fffb0;text-shadow:0 .02em 0 #6fe08a,0 .04em 0 #3fbf5c,0 .06em 0 #2a9a45,0 .08em 0 #1d7a34,0 .12em .06em rgba(0,0,0,.5)}
+.final .num{color:#39ff14;border:.07em solid #39ff14;border-radius:50%;padding:0 .35em;box-shadow:0 0 .35em #39ff14,0 0 .12em #39ff14,inset 0 0 .3em rgba(57,255,20,.45);text-shadow:0 .03em 0 #2fe010,0 .06em 0 #26c40d,0 .09em 0 #1ca30a,0 .12em 0 #128308,0 .18em .08em rgba(0,80,55,.38)}
 .stars{font-size:.55em;vertical-align:middle;margin-left:.3em;text-shadow:none}
 .hint{position:absolute;left:8%;right:8%;bottom:32px;display:none;align-items:center;gap:10px;background:#fff8d6;color:#27334d;border:4px solid #ff9f1c;border-radius:22px;padding:3px 14px;font-size:clamp(16px,2.8vh,26px);font-weight:800;box-shadow:0 6px 0 rgba(0,0,0,.28);z-index:5;line-height:1.1}
 .hint.good{background:#e4ffe9;border-color:#2ec44f}
@@ -94,7 +103,7 @@ text-shadow:0 .02em 0 #6fe08a,0 .04em 0 #3fbf5c,0 .06em 0 #2a9a45,0 .08em 0 #1d7
 #pei1btn{position:fixed;left:max(10px,env(safe-area-inset-left,0px));top:max(10px,env(safe-area-inset-top,0px));z-index:60;display:flex;align-items:center;gap:6px;padding:7px 16px 7px 12px;border-radius:40px;background:linear-gradient(#ffd95a,#ff9d2e);color:#fff;font:800 clamp(15px,2.2vw,22px)/1 "Baloo 2","Fredoka","Arial Black",sans-serif;letter-spacing:1px;text-decoration:none;border:3px solid #fff;box-shadow:0 4px 0 #c9661a,0 8px 14px rgba(120,60,0,.35);text-shadow:0 2px 0 rgba(160,80,0,.55);transition:transform .15s}
 #pei1btn:hover{transform:translateY(-2px) scale(1.05) rotate(-1deg)}
 #pei1btn:active{transform:translateY(3px)}
-@media(max-width:900px){#pei1btn{top:auto;left:auto;right:max(10px,env(safe-area-inset-right,0px));bottom:max(6px,env(safe-area-inset-bottom,0px));padding:5px 12px 5px 9px;font-size:15px}}
+@media(max-width:900px){#pei1btn{padding:5px 12px 5px 9px;font-size:15px}.wrap{padding-top:46px;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -176,36 +185,60 @@ function sim(t){
   const n=nextOp(t);if(n.i<1)return false;
   const v=value(t,n.i);
   if(!Number.isInteger(v)||v<1||v>CAP)return false;
+  if(t[n.i].v==='÷'&&v<2)return false; /* pas de division qui donne 1 */
   const [a,b]=range(t,n.i);t.splice(a,b-a+1,{k:'n',v});
  }
  return t.length===1;
 }
+const MD={'×':0,'÷':0},FC={'×':0,'÷':0};
 function gen(){
  for(let g=0;g<8000;g++){
-  const tp=pick(TPL[level]);const t=[];
+  const tp=pick(TPL[level]);const t=[];let lastM=null,firstM=null;const multi=tp.filter(x=>x==='M').length>1;
   tp.forEach((s,i)=>{
-   if(s==='n')t.push({k:'n',v:tp[i+1]==='E'?rnd(2,4):rnd(2,9)});
+   if(s==='n'){
+    const L=t[t.length-1];let v;
+    if(L&&L.k==='o'&&L.v==='÷'&&t[t.length-2]&&t[t.length-2].k==='n'){
+     const a=t[t.length-2].v,ds=[];for(let d=2;d<=a/2;d++)if(a%d===0)ds.push(d);
+     v=ds.length?pick(ds):rnd(2,9);
+    }else v=tp[i+1]==='E'?rnd(2,4):rnd(2,9);
+    t.push({k:'n',v});
+   }
    else if(s==='A')t.push({k:'o',v:pick(['+','−'])});
-   else if(s==='M')t.push({k:'o',v:pick(['×','÷'])});
+   else if(s==='M'){
+    const o=lastM?(Math.random()<.9?(lastM==='×'?'÷':'×'):lastM):((g<600&&multi&&FC['×']!==FC['÷'])?(FC['÷']<FC['×']?'÷':'×'):(g<600&&!multi&&MD['×']!==MD['÷'])?(MD['÷']<MD['×']?'÷':'×'):pick(['×','÷']));if(!lastM)firstM=o;lastM=o;
+    if(o==='÷'){const L=t[t.length-1],P=t[t.length-2];
+     if(L&&L.k==='n'&&tp[i-1]!=='e'&&tp[i-1]!=='E'&&(!P||P.k==='l'||(P.k==='o'&&(P.v==='+'||P.v==='−'))))L.v=pick([4,6,8,9,10,12,14,15,16,18,20,24]);}
+    t.push({k:'o',v:o});
+   }
    else if(s==='E')t.push({k:'o',v:'^'});
    else if(s==='e')t.push({k:'n',v:rnd(2,3)});
    else if(s==='(')t.push({k:'l'});
    else if(s===')')t.push({k:'r'});
    else t.push({k:'n',v:+s});
   });
-  if(sim(t))return t;
+  if(sim(t)){t.forEach(x=>{if(x.k==='o'&&MD[x.v]!==undefined)MD[x.v]++});if(multi&&firstM)FC[firstM]++;return t}
  }
  return [{k:'n',v:2},{k:'o',v:'+'},{k:'n',v:3},{k:'o',v:'×'},{k:'n',v:4}];
 }
+function parSVG(){
+ const d='M21 5 Q-3 50 21 95';let L='';
+ for(let k=10;k>=1;k--)L+=`<path d="${d}" transform="translate(0 ${k*.9})" stroke="${k>6?'#a34a00':k>3?'#d46600':'#ee7a00'}"/>`;
+ L+=`<path d="${d}" stroke="#ff9500"/><path d="${d}" stroke="#ffd7a0" stroke-width="3.5" transform="translate(-3 0)"/>`;
+ return `<svg class="psv" viewBox="0 0 30 112" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="15">${L}</g></svg>`;
+}
+const PSV=parSVG();
 function rowHTML(t,o){
  let h='';
  for(let j=0;j<t.length;j++){
   const x=t[j];
   if(o.frame&&j===o.frame[0])h+='<span class="frame">';
   if(x.k==='o'){
-   if(x.v!=='^')h+=`<span class="tk op ${shakeI===j&&o.active?'shake':''}" data-i="${j}">${x.v}</span>`;
+   if(x.v!=='^'){
+    const dv=x.v==='÷';
+    h+=`<span class="tk op${dv?' dv':''} ${shakeI===j&&o.active?'shake':''}" data-i="${j}">${dv?'<i class="b"></i><i class="d u"></i><i class="d l"></i>':x.v}</span>`;
+   }
   }else if(x.k==='l'||x.k==='r'){
-   h+=`<span class="tk par">${x.k==='l'?'(':')'}</span>`;
+   h+=`<span class="tk par${x.k==='r'?' r':''}">${PSV}</span>`;
   }else{
    const inner=x.k==='box'?'<input class="box" id="ans" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3">':x.v;
    if(j>0&&t[j-1].k==='o'&&t[j-1].v==='^')h+=`<sup class="tk op ${shakeI===j-1&&o.active?'shake':''}" data-i="${j-1}">${inner}</sup>`;
@@ -218,7 +251,7 @@ function rowHTML(t,o){
 function fit(){
  const b=$('board'),f=$('face');
  const h=f.clientHeight-16,w=f.clientWidth-24;
- let fs=Math.min(h/(maxRows*1.36),190,fsState);
+ let fs=Math.min(h/(maxRows*1.62),190,fsState);
  b.style.setProperty('--fs',fs+'px');
  let mw=0;f.querySelectorAll('.row').forEach(r=>mw=Math.max(mw,r.scrollWidth));
  if(mw>w){fs*=w/mw;b.style.setProperty('--fs',fs+'px')}
